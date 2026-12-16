@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>寒假徒步攻略 · 麦理浩径</title>
+    <style>
+        :root{
+            --nav:#2e7d5b;
+            --nav-line:#25684a;
+            --green:#2e7d5b;
+            --green-deep:#1f5a41;
+            --green-soft:#eaf4ee;
+            --green-line:#bcdcc9;
+            --line:#dce6de;
+            --paper:#faf9f5;
+            --card:#fff;
+            --ink:#2b2b2b;
+            --muted:#56615a;
+            --brown:#8a6212;
+            --red:#9c3738;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        html{scroll-behavior:smooth;}
+        body{
+            font-family:"FangSong_GB2312","仿宋_GB2312","FangSong","仿宋",serif;
+            color:var(--ink);
+            background:var(--paper);
+            line-height:1.75;
+            font-size:15px;
+        }
+        body::before{
+            content:"";
+            position:fixed;inset:-12px;z-index:-1;
+            background:url("首页图.jpg") center/cover no-repeat;
+            filter:blur(9px);
+            opacity:.45;
+        }
+
+        /* 导航栏 */
+        nav{
+            position:sticky;top:0;z-index:50;
+            background:var(--nav);
+            border-bottom:1px solid var(--nav-line);
+        }
+        nav ul{
+            list-style:none;
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            max-width:960px;
+            margin:0 auto;
+        }
+        nav li{flex:1;min-width:88px;text-align:center;}
+        nav a{
+            display:block;
+            text-decoration:none;
+            color:#fff;
+            font-family:"幼圆","YouYuan","PingFang SC",sans-serif;
+            font-size:18px;
+            font-weight:700;
+            padding:14px 8px;
+            border-bottom:3px solid transparent;
+            transition:background .15s;
+        }
+        nav a:hover{
+            background:rgba(255,255,255,.15);
+            border-bottom-color:#fff;
+        }
+
+        /* 通用 */
+        main{max-width:960px;margin:0 auto;padding:0 24px 72px;}
+        .section{padding:52px 0 6px;scroll-margin-top:60px;}
+        .section h2{
+            font-size:23px;
+            color:var(--green);
+            font-weight:700;
+            padding-bottom:10px;
+            border-bottom:2px solid var(--green-line);
+            margin-bottom:6px;
+        }
+
+        /* 出发前准备 */
+        .prep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;}
+        .prep-card{
+            background:var(--card);
+            border:1px solid var(--line);
+            border-radius:12px;
+            padding:20px;
+        }
+        .prep-card h3{font-size:16px;color:var(--green);margin-bottom:8px;}
+        .prep-card p{font-size:14px;color:var(--muted);}
+        .transport{
+            margin-top:16px;
+            background:var(--green-soft);
+            border:1px solid var(--green-line);
+            border-radius:12px;
+            padding:18px 22px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            flex-wrap:wrap;
+            gap:10px;
+        }
+        .transport .route{font-size:19px;font-weight:700;color:var(--green);}
+        .transport .route span{color:var(--muted);font-weight:400;margin:0 6px;}
+        .transport .time{font-size:18px;color:var(--green);font-variant-numeric:tabular-nums;}
+        .route-map{margin:20px 0 0;}
+        .route-map img{
+            display:block;width:100%;max-width:400px;margin:0 auto;
+            border:1px solid var(--line);border-radius:12px;
+        }
+        .route-map figcaption{
+            text-align:center;color:var(--muted);font-size:13px;margin-top:8px;
+        }
+
+        /* 每日行程 */
+        .day{margin-top:48px;}
+        .day-head{
+            background:var(--green-soft);
+            border:1px solid var(--green-line);
+            border-radius:12px;
+            border-left:4px solid var(--green);
+            padding:16px 20px;
+            margin-bottom:22px;
+        }
+        .day-head h2{font-size:20px;color:var(--green);border:none;padding:0;margin:0;}
+        .day-head p{font-size:13px;color:var(--muted);margin-top:2px;}
+
+        .timeline{border-left:2px solid var(--green-line);margin-left:9px;padding-left:24px;}
+        .step{margin-bottom:16px;position:relative;}
+        .step::before{
+            content:"";position:absolute;left:-31px;top:18px;
+            width:9px;height:9px;background:var(--green);
+            border:2px solid var(--paper);
+        }
+        .step-card{
+            background:var(--card);
+            border:1px solid var(--line);
+            border-radius:12px;
+            padding:16px 20px;
+        }
+        .step-card h3{font-size:16px;color:var(--green);margin-bottom:6px;}
+        .step-card h3 .km{
+            font-size:12px;font-weight:400;color:var(--muted);
+            margin-left:8px;
+        }
+        .step-card>p{font-size:14px;margin-bottom:8px;}
+        .tags{font-size:13px;color:var(--muted);line-height:1.9;}
+        .tags .sep{color:#ccc;margin:0 7px;}
+        .tags .money{color:var(--brown);}
+        .tags .warn{color:var(--red);}
+
+        .note-line{
+            font-size:14px;
+            border-left:3px solid var(--green);
+            padding:8px 14px;
+            margin-top:14px;
+            background:var(--green-soft);
+            color:var(--green-deep);
+        }
+        .note-line.warn{border-left-color:var(--red);background:#faf0ef;color:#8a3a35;}
+
+        /* 注意事项 */
+        #notes > h2{color:#d91f1f;border-bottom-color:#e8b3b3;}
+        .notes-grid{
+            display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px 28px;
+            background:var(--card);
+            border:1px solid var(--line);
+            border-radius:12px;
+            padding:24px 28px;
+        }
+        .note h3{font-size:15px;color:var(--green);margin-bottom:8px;}
+        .note ul{list-style:none;}
+        .note li{font-size:14px;color:var(--muted);padding:3px 0 3px 16px;position:relative;}
+        .note li::before{content:"·";position:absolute;left:2px;color:var(--green);}
+
+        footer{
+            border-top:1px solid var(--line);
+            color:var(--muted);
+            text-align:center;
+            padding:24px 20px;
+            font-size:13px;
+        }
+        footer strong{color:var(--green); font-family: SongTi;}
+
+        @media(max-width:640px){
+            body{font-size:14px;}
+            .section{padding-top:40px;}
+            .day-head h2{font-size:18px;}
+            .transport .route{font-size:17px;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航 -->
+    <nav>
+        <ul>
+            <li><a href="#prep">出发前</a></li>
+            <li><a href="#d1">第一天</a></li>
+            <li><a href="#d2">第二天</a></li>
+            <li><a href="#d3">第三天</a></li>
+            <li><a href="#d4">第四天</a></li>
+            <li><a href="#d5">第五天</a></li>
+            <li><a href="#notes">注意</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- 出发前 -->
+        <section id="prep" class="section">
+            <h2>出发前</h2>
+            <figure class="route-map">
+                <img src="深圳口岸和火车站分布图.jpg" alt="深圳口岸和火车站分布图">
+                <figcaption>深圳口岸与火车站分布（来源：抖音）</figcaption>
+            </figure>
+             <div class="transport">
+                <div class="route">武昌站 <span>→</span> 深圳站 05:33 — 20:06
+                
+                </div>
+                <div class="time"><p>（在福田口岸附近订青旅,准备物资,早起过关）</p></div>
+                
+            </div>
+            <div class="prep-grid">
+                <div class="prep-card">
+                    <h3>换钱</h3>
+                    <p>提前兑换港币。的士、士多店、充电、洗澡等大多只收现金港币，八达通用于付费直饮水与交通。</p>
+                </div>
+                <div class="prep-card">
+                    <h3>转换头</h3>
+                    <p>香港通用英标（三脚方头）插头。公厕墙面插座、营地及士多店充电都要用，务必带上转换头。</p>
+                </div>
+                <div class="prep-card">
+                    <h3>气罐</h3>
+                    <p>气罐可携带过关；可用外卖闪送到口岸附近再携带过关。过关前记得把水瓶接满水。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第一天-->
+        <section id="d1" class="section day">
+            <div class="day-head">
+                <h2>D1　福田口岸 → 咸田湾营地</h2>
+            </div>
+            <div class="timeline">
+                <div class="step"><div class="step-card">
+                    <h3>福田口岸过关</h3>
+                    <p>可携带气罐过关；过关前把水瓶接满水。</p>
+                    <div class="tags">气罐可过关<span class="sep">·</span>接满水</div>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>落马洲站 → 大学站 <span class="km">B 口出</span></h3>
+                    <p>过关后乘港铁，大学站 B 口出。</p>
+                    <div class="tags"><span class="money">26.8 元</span></div>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>绿色的士 → 徒步起点</h3>
+                    <p>在大学站乘坐绿色的士前往麦理浩径起点路牌。</p>
+                    <div class="tags"><span class="money">155 港币</span></div>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>麦理浩径起点路牌 → 咸田湾营地</h3>
+                    <p>营地公厕墙面有插座（需英标插头）；可过滤公厕自来水使用。士多店有餐饮，可洗澡，尽量八点前取号排队。</p>
+                </div></div>
+            </div>
+            <div class="note-line warn">野猪出没：早点吃完饭，食物挂树上；有气味的垃圾早点丢进垃圾桶。</div>
+        </section>
+
+        <!-- 第二天 -->
+        <section id="d2" class="section day">
+            <div class="day-head">
+                <h2>D2　咸田湾 → 昂坪营地</h2>
+            </div>
+            <div class="timeline">
+                <div class="step"><div class="step-card">
+                    <h3>咸田湾 → m42</h3>
+                    <p>m42 之前，道路左侧有水管水源，可补水。</p>
+                    <div class="tags">水管水源（路左）</div>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>北潭凹</h3>
+                    <p>成熟补给点，补水、如厕、购买饮料一应俱全。</p>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>m55 嶂上营地</h3>
+                    <p>有士多店与公厕，可作中途休整。</p>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>水浪窝补给点</h3>
+                    <p>抵达补给点，补水休整后前往昂坪营地扎营。</p>
+                </div></div>
+            </div>
+        </section>
+
+        <!-- 第三天 -->
+        <section id="d3" class="section day">
+            <div class="day-head">
+                <h2>D3　昂坪营地 → 铅矿坳营地</h2>
+            </div>
+            <div class="timeline">
+                <div class="step"><div class="step-card">
+                    <h3>m85 基维尔营地</h3>
+                    <p>附近无补给，属非官方营地；需早 8 点前离开。</p>
+                    <div class="tags"><span class="warn">非官方营地 · 附近无补给 · 早 8 点前离开</span></div>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>m101 士多店</h3>
+                    <p>公厕可过滤自来水；可给设备充电。</p>
+                    <div class="tags">公厕过滤自来水<span class="sep">·</span><span class="money">充电 20/设备</span><span class="sep">·</span><span class="money">鱼蛋 20/份</span></div>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>m115</h3>
+                    <p>途中免费直饮水点，补水。</p>
+                    <div class="tags">免费直饮水</div>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>城门水塘烧烤场</h3>
+                    <p>补给完善，但属非官方营地，有野猪和猴子，不建议扎营。</p>
+                    <div class="tags">免费直饮水<span class="sep">·</span>公厕<span class="sep">·</span>自助售卖机<span class="sep">·</span><span class="warn">非官方营地 · 野猪 / 猴子，不建议扎营</span></div>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>铅矿坳营地（扎营）</h3>
+                    <p>信号差；可过滤公厕自来水；另有八达通付费直饮水。</p>
+                </div></div>
+            </div>
+        </section>
+
+        <!-- 第四天 -->
+        <section id="d4" class="section day">
+            <div class="day-head">
+                <h2>D4　铅矿坳营地 → 田夫仔营地</h2>
+            </div>
+            <div class="timeline">
+                <div class="step"><div class="step-card">
+                    <h3>m143 – m153 区间</h3>
+                    <p>路段右侧有水管水源，可补水。</p>
+                    <div class="tags">水管水源（路右）</div>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>大帽山郊野游客中心</h3>
+                    <p>有自助售卖机、可过滤公厕自来水。沿水泥路右转三分钟，到大帽山郊野公园茶水亭士多店可充电。</p>
+                    <div class="tags">自助售卖机<span class="sep">·</span>过滤公厕自来水<span class="sep">·</span><span class="money">茶水亭充电 10/设备</span></div>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>m169 田夫仔营地（扎营）</h3>
+                    <p>无信号；可过滤河水及公厕自来水。</p>
+                </div></div>
+            </div>
+            <div class="note-line">若第四天下午五点前到达田夫仔营地，均可在当晚十点前结束全程。</div>
+        </section>
+
+        <!-- 第五天 -->
+        <section id="d5" class="section day">
+            <div class="day-head">
+                <h2>D5　田夫仔营地 → 屯门</h2>
+            </div>
+            <div class="timeline">
+                <div class="step"><div class="step-card">
+                    <h3>田夫仔三号路口 / 一号路口</h3>
+                    <p>两处均有无人自助士多店，饮品 10 元一瓶，可最后补给。</p>
+                    <div class="tags"><span class="money">无人自助士多店（饮品 10 元/瓶）</span></div>
+                </div></div>
+                <div class="step"><div class="step-card">
+                    <h3>屯门市广场公交站 → 深圳湾口岸</h3>
+                    <p>全程终点，乘 B3X 巴士经深圳湾口岸返回深圳。</p>
+                </div></div>
+            </div>
+            <div class="note-line">第四天 17:00 前抵达田夫仔营地者，最快可在当晚 22:00 前走完全程，D5 可作为机动缓冲日。</div>
+        </section>
+
+        <!-- 注意 -->
+        <section id="notes" class="section">
+            <h2>注意！！！</h2>
+            <p>等主播走完这条线后来反馈</p>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>From Kimmy assistant:AI（豆包&WorkBuddy） APP（抖音、小红书）</strong></p>
+    </footer>
+
+</body>
+</html>
